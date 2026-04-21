@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joga - Présentation Vidéo Cinématique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --bg-color: #050505;
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #start-btn {
+            position: absolute;
+            z-index: 1000;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bg-color);
+            background-color: var(--primary);
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        #start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.8);
+        }
+
+        #presentation-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: none;
+        }
+
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s ease-in-out;
+            padding: 2rem;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* --- EFFET CINÉMATIQUE (KEN BURNS) --- */
+        .bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15; /* Sombre pour bien lire le texte */
+            z-index: 0;
+            transform: scale(1);
+            transition: transform 15s linear;
+        }
+
+        .scene.active .bg-img {
+            transform: scale(1.15); /* Effet de zoom lent */
+        }
+
+        /* Conteneur de texte pour le mettre au dessus de l'image */
+        .content {
+            position: relative;
+            z-index: 10;
+            transform: translateY(20px);
+            transition: transform 1.5s ease-out;
+        }
+
+        .scene.active .content {
+            transform: translateY(0);
+        }
+
+        /* Typographie */
+        h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            background: linear-gradient(90deg, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.8);
+        }
+
+        p {
+            font-size: 1.8rem;
+            font-weight: 300;
+            max-width: 800px;
+            line-height: 1.6;
+            color: #eeeeee;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 500;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        #progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .launch-btn {
+            margin-top: 50px;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--bg-color);
+            background-color: var(--primary);
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+            display: inline-block;
+        }
+
+        .launch-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 40px rgba(0, 255, 136, 0.8);
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf7f6.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="start-btn">🎥 LANCER L'EXPÉRIENCE JOGA</button>
+
+    <div id="presentation-container">
+        
+        <!-- Scène 1 : Image Hero Theme Maroc Sports -->
+        <div class="scene" id="scene-1">
+            <div class="bg-img" style="background-image: url('sports_morocco_hero.png'); opacity: 0.25;"></div>
+            <div class="content">
+                <h1>JOGA</h1>
+                <p>"Le sport n'est pas un luxe, <span class="highlight">c'est un droit.</span>"</p>
+            </div>
+        </div>
+        
+        <!-- Scène 2 : Foot -->
+        <div class="scene" id="scene-2">
+            <div class="bg-img" style="background-image: url('football_pitch.png');"></div>
+            <div class="content">
+                <h2>Rabat & Salé</h2>
+                <p>Trouver et réserver une infrastructure sportive de qualité restait un défi.</p>
+                <p style="margin-top:20px;">Jusqu'à <span class="highlight">aujourd'hui.</span></p>
+            </div>
+        </div>
+
+        <!-- Scène 3 : Plateforme Dark Mode (sans img specifique, juste noir) -->
+        <div class="scene" id="scene-3">
+            <div class="bg-img" style="background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, rgba(0,0,0,1) 80%); opacity: 0.8;"></div>
+            <div class="content">
+                <h2>Plateforme Tech Premium</h2>
+                <p>Une architecture Web App ultra-sombre, immersive, et parfaitement fluide.</p>
+            </div>
+        </div>
+
+        <!-- Scène 4 : Basketball Image pour Technologie/Dashboard -->
+        <div class="scene" id="scene-4">
+            <div class="bg-img" style="background-image: url('basketball_court.png');"></div>
+            <div class="content">
+                <h2>Algorithme Intelligent</h2>
+                <p>Intégration d'un <span class="highlight">Assistant Conversationnel IA</span>.</p>
+                <p style="margin-top:10px;">Filtrez les disciplines et discutez naturellement avec le système.</p>
+            </div>
+        </div>
+
+        <!-- Scène 5 : Inclusion Sociale (L'humain) -->
+        <div class="scene" id="scene-5">
+            <div class="bg-img" style="background-image: url('sport_inclusion_disabled.png'); opacity: 0.35;"></div>
+            <div class="content">
+                <h2>Dashboard Super-Admin</h2>
+                <p>Maîtrisez votre écosystème avec un panneau d'administration moderne.</p>
+            </div>
+        </div>
+
+        <!-- Scène 6 : Vision finale -->
+        <div class="scene" id="scene-6">
+            <div class="bg-img" style="background-image: url('sports_morocco_hero.png'); opacity: 0.2;"></div>
+            <div class="content">
+                <h1 style="font-size: 5rem;">Vision 2026</h1>
+                <p>Créé pour la transformation sociale du sport au Maroc.</p>
+                <a href="index.html" class="launch-btn">ENTRER DANS L'ARENE</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="progress-bar"></div>
+
+    <script>
+        const voiceOverTexts = [
+            "Au Maroc, le sport ne devrait pas être un luxe, mais un droit. C'est pour répondre à ce besoin social pour les jeunes que nous avons créé le projet Joga.",
+            "Jusqu'à aujourd'hui, trouver et réserver un terrain de qualité à Rabat et Salé était devenu un défi complexe.",
+            "Bâtie sur une architecture web premium avec un design immersif très sombre, Joga n'est pas qu'un annuaire : c'est l'expérience fluide que les sportifs méritent.",
+            "Notre secret technologique ? Un assistant virtuel basé sur l'intelligence artificielle pour traduire le site en un clic et filtrer les disciplines naturellement.",
+            "Derrière l'interface, un cerveau d'administration complet permet de traiter les paiements en direct et gérer la communauté ultra-rapidement.",
+            "Le projet Joga est aujourd'hui fonctionnel et prêt pour un déploiement grandeur nature. La technologie est là, il ne manque que nos futurs partenaires."
+        ];
+
+        const scenes = document.querySelectorAll('.scene');
+        const progressBar = document.getElementById('progress-bar');
+        const startBtn = document.getElementById('start-btn');
+        const presentationContainer = document.getElementById('presentation-container');
+        const bgMusic = document.getElementById('bgMusic');
+        
+        let currentSceneIndex = 0;
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR';
+            utterance.rate = 0.95;  
+            utterance.pitch = 1.0;  
+            
+            let voices = window.speechSynthesis.getVoices();
+            let frVoices = voices.filter(v => v.lang.startsWith('fr'));
+            
+            if(frVoices.length > 0) {
+                let naturalVoice = frVoices.find(v => 
+                    (v.name.includes('Natural') || v.name.includes('Online') || v.name.includes('Google')) &&
+                    (v.name.toLowerCase().includes('paul') || v.name.toLowerCase().includes('henri') || v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('homme'))
+                );
+
+                if (!naturalVoice) naturalVoice = frVoices.find(v => v.name.includes('Natural') || v.name.includes('Online') || v.name.includes('Google'));
+                if (!naturalVoice) naturalVoice = frVoices.find(v => v.name.toLowerCase().includes('paul') || v.name.toLowerCase().includes('henri'));
+
+                utterance.voice = naturalVoice || frVoices[0];
+            }
+
+            utterance.onend = function() {
+                setTimeout(switchScene, 600);
+            };
+
+            utterance.onerror = function() {
+                setTimeout(switchScene, 6000);
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function switchScene() {
+            if (currentSceneIndex > 0) {
+                scenes[currentSceneIndex - 1].classList.remove('active');
+            }
+            
+            if (currentSceneIndex < scenes.length) {
+                scenes[currentSceneIndex].classList.add('active');
+                
+                let percentage = (currentSceneIndex / (scenes.length - 1)) * 100;
+                progressBar.style.width = percentage + '%';
+                
+                speak(voiceOverTexts[currentSceneIndex]);
+                currentSceneIndex++;
+            } else {
+                let fadeVol = bgMusic.volume;
+                let fadeOut = setInterval(() => {
+                    if (fadeVol > 0.01) {
+                        fadeVol -= 0.01;
+                        bgMusic.volume = fadeVol;
+                    } else {
+                        bgMusic.volume = 0;
+                        bgMusic.pause();
+                        clearInterval(fadeOut);
+                    }
+                }, 100);
+            }
+        }
+
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+
+        startBtn.addEventListener('click', () => {
+            startBtn.style.display = 'none';
+            presentationContainer.style.display = 'block';
+            progressBar.style.display = 'block';
+            
+            bgMusic.volume = 0.15;
+            bgMusic.play().catch(e => console.log("L'AutoPlay Musique a été bloqué par le navigateur", e));
+
+            window.speechSynthesis.resume();
+            switchScene();
+        });
+    </script>
+</body>
+</html>
