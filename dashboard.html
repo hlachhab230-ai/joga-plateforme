@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil | Joga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { padding-top: 5rem; }
+    </style>
+</head>
+<body style="background: var(--bg-deep);">
+
+    <!-- Hidden nav to maintain spacing or a simple back button -->
+    <a href="index.html" class="btn-cta" style="position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.1); backdrop-filter: blur(5px); z-index: 100;"><i class="fas fa-arrow-left"></i> Retour Accueil</a>
+
+    <main class="container" style="max-width: 1000px; padding: 2rem 1rem;">
+        
+        <div style="background: var(--bg-card); border-radius: 20px; border: 1px solid var(--glass-border); padding: 3rem;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 style="color: white; margin: 0;">Profil Utilisateur</h2>
+                <a href="auth.html" style="color: var(--text-dim); text-decoration: none;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+            </div>
+            
+            <!-- Photo Upload Area -->
+            <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 20px; flex-wrap: wrap;">
+                <div style="width: 150px; height: 150px; border-radius: 50%; background: #1e293b; border: 4px solid var(--primary); overflow: hidden; position: relative;">
+                    <img id="profile-preview" src="https://ui-avatars.com/api/?name=J+O&background=3b82f6&color=fff&size=150" alt="Profil" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <h3 style="color: white; margin-bottom: 1rem;">Photo de Profil</h3>
+                    <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.9rem;">Utilise ton appareil photo pour un selfie instantané ou importe depuis ta galerie.</p>
+                    
+                    <label for="profile-upload" class="btn-cta" style="cursor: pointer; display: inline-block;">
+                        <i class="fas fa-camera"></i> Prendre / Uploader photo
+                    </label>
+                    <input type="file" id="profile-upload" accept="image/*" capture="environment" style="display: none;">
+                </div>
+            </div>
+            
+            <!-- Advanced Information Form -->
+            <form id="profile-form">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" placeholder="Entrez votre nom complet" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom d'utilisateur (Pseudo)</label>
+                        <input type="text" placeholder="@pseudo">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" placeholder="+212 6 XX XX XX XX">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Ville</label>
+                        <select style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem; color: white;">
+                            <option value="">Sélectionner une ville...</option>
+                            <option value="Rabat" selected>Rabat</option>
+                            <option value="Casablanca">Casablanca</option>
+                            <option value="Salé">Salé</option>
+                            <option value="Témara">Témara</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date de Naissance</label>
+                        <input type="date" style="color-scheme: dark; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem; color: white; width: 100%; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h3 style="color: white; margin-bottom: 1.5rem;"><i class="fas fa-running" style="color: var(--primary);"></i> Parcours Sportif</h3>
+                    
+                    <div class="form-group">
+                        <label style="margin-bottom: 1rem; display: block;">Quels sports maîtrises-tu ?</label>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <label style="background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; border-radius: 30px; cursor: pointer; color: white; border: 1px solid var(--glass-border);">
+                                <input type="checkbox" style="margin-right: 5px;" checked> Football
+                            </label>
+                            <label style="background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; border-radius: 30px; cursor: pointer; color: white; border: 1px solid var(--glass-border);">
+                                <input type="checkbox" style="margin-right: 5px;"> Basketball
+                            </label>
+                            <label style="background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; border-radius: 30px; cursor: pointer; color: white; border: 1px solid var(--glass-border);">
+                                <input type="checkbox" style="margin-right: 5px;" checked> Padel
+                            </label>
+                            <label style="background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; border-radius: 30px; cursor: pointer; color: white; border: 1px solid var(--glass-border);">
+                                <input type="checkbox" style="margin-right: 5px;"> Tennis
+                            </label>
+                            <label style="background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; border-radius: 30px; cursor: pointer; color: white; border: 1px solid var(--glass-border);">
+                                <input type="checkbox" style="margin-right: 5px;"> Fitness/Crossfit
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <label>Niveau de jeu global</label>
+                        <select style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem; color: white;">
+                            <option value="debutant">Débutant (Je joue pour le fun)</option>
+                            <option value="intermediaire" selected>Intermédiaire (Amateur régulier)</option>
+                            <option value="avance">Avancé (Niveau ligue/Compétition)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <label>Biographie / Recherche</label>
+                        <textarea rows="4" placeholder="Exemple : Salut ! Je cherche des coéquipiers pour un Padel le Samedi matin au Club Sahara, ou un 5v5..." style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem; color: white; resize: vertical; outline: none; box-sizing: border-box;"></textarea>
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin-top: 3rem; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+                    <button type="submit" class="btn-cta" style="background: var(--primary); border: none; font-size: 1rem; padding: 1rem 2rem; cursor: pointer;"><i class="fas fa-save"></i> Enregistrer le Profil</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- AI Chat Window Logic -->
+    <div class="ai-chat-btn" id="ai-toggle">
+        <i class="fas fa-robot"></i>
+    </div>
+    <div class="ai-chat-window" id="ai-chat-window">
+        <div class="ai-header">
+            <h3><i class="fas fa-robot"></i> Joga Assistant IA</h3>
+            <i class="fas fa-times ai-close" id="ai-close"></i>
+        </div>
+        <div class="ai-body" id="ai-body">
+            <div class="ai-msg bot">Bonjour ! Je suis l'assistant IA de Joga, prêt à optimiser votre profil.</div>
+        </div>
+        <div class="ai-input">
+            <input type="text" id="ai-msg-input" placeholder="Posez votre question...">
+            <button id="ai-send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Logique de prévisualisation de la photo de profil (Camera ou Galerie)
+        const uploadInput = document.getElementById('profile-upload');
+        if (uploadInput) {
+            uploadInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const preview = document.getElementById('profile-preview');
+                        if (preview) {
+                            preview.src = event.target.result;
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Empêche la soumission du formulaire et montre un message de succès
+        const form = document.getElementById('profile-form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Votre profil complet a été sauvegardé et mis à jour !');
+            });
+        }
+    </script>
+</body>
+</html>

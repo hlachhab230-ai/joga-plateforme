@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joga | Bienvenue dans l'Écosystème</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+    <!-- Transparent Navbar -->
+    <nav class="landing-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <span>Joga</span>
+            </div>
+            <div class="nav-links">
+                <a href="#vision">La Vision</a>
+                <a href="#impact">L'Impact</a>
+                <a href="auth.html" class="nav-login">Se Connecter</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cinematic Hero Section -->
+    <header class="hero">
+        <!-- Abstract glowing background elements -->
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        
+        <div class="hero-content">
+            <div class="badge anim-item" style="animation-delay: 0.1s;">VISION 2026</div>
+            <h1 class="anim-item" style="animation-delay: 0.2s;">Le Sport.<br><span class="text-gradient">Réinventé.</span></h1>
+            <p class="hero-desc anim-item" style="animation-delay: 0.3s;">
+                Découvrez la première plateforme intelligente d'accès au sport au Maroc. 
+                Une architecture conçue pour connecter, inclure et performer.
+            </p>
+            <div class="hero-actions anim-item" style="animation-delay: 0.4s;">
+                <a href="app.html" class="btn-primary">
+                    <span>Lancer la Plateforme</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#vision" class="btn-secondary">Découvrir le projet</a>
+            </div>
+        </div>
+        
+        <!-- App mockup preview -->
+        <div class="app-mockup anim-item float-anim" style="animation-delay: 0.6s;">
+            <div class="mockup-header">
+                <div class="dots"><span style="background:#ff5f56;"></span><span style="background:#ffbd2e;"></span><span style="background:#27c93f;"></span></div>
+                <div class="mockup-url">app.joga.ma/explorer</div>
+            </div>
+            <div class="mockup-body" style="background-image: url('football_pitch.png');">
+                <div class="mockup-overlay">
+                    <h3>Accès en temps réel à des dizaines d'infrastructures.</h3>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="vision" class="features-section">
+        <div class="section-title anim-item">
+            <h2>Une Architecture <span class="highlight">Unifiée</span></h2>
+            <p>Joga n'est pas juste un annuaire. C'est un moteur technologique de transformation sociale.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card anim-item" style="animation-delay: 0.1s;">
+                <div class="icon-box"><i class="fas fa-map-marked-alt"></i></div>
+                <h3>Cartographie Intelligente</h3>
+                <p>Où que vous soyez à Rabat ou Salé, notre algorithme trouve l'infrastructure idéale en une fraction de seconde.</p>
+            </div>
+            <div class="feature-card anim-item" style="animation-delay: 0.2s;">
+                <div class="icon-box"><i class="fas fa-universal-access"></i></div>
+                <h3>Inclusion Radicale</h3>
+                <p>Filtres d'accès PMR, terrains dédiés au sport féminin, et gratuité de la plateforme pour garantir l'équité pour tous.</p>
+            </div>
+            <div class="feature-card anim-item" style="animation-delay: 0.3s;">
+                <div class="icon-box"><i class="fas fa-robot"></i></div>
+                <h3>Assistant IA Intégré</h3>
+                <p>Traduction en temps réel (Français, Arabe, Anglais) et suggestions de lieux personnalisées par notre IA.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Footer -->
+    <section class="cta-section">
+        <h2>Prêt à changer les règles du jeu ?</h2>
+        <p>Explorez l'ensemble des terrains de Rabat et Salé, gratuitement.</p>
+        <a href="app.html" class="btn-primary" style="margin-top: 2rem;">
+            <span>Accéder à l'Application</span>
+        </a>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2026 Joga Plateforme. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Scroll Animation Observer
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.anim-item').forEach(item => {
+                observer.observe(item);
+            });
+            
+            // Trigger immediately for elements already in view
+            setTimeout(() => {
+                document.querySelectorAll('.anim-item').forEach(item => {
+                    const rect = item.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        item.classList.add('visible');
+                    }
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>

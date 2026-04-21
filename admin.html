@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joga | Centre de Commandement Administrateur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Surcharge spécifique pour le panel Admin Joga */
+        body {
+            background-color: #020202; /* Ultra dark pour l'admin */
+        }
+        
+        .admin-header {
+            background: rgba(5, 5, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-header .logo i {
+            color: #10b981; /* Emerald green for Admin System */
+            filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.4));
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, rgba(10,10,15,1), rgba(5,5,8,1));
+        }
+
+        .admin-filter.active {
+            background: rgba(16, 185, 129, 0.1) !important;
+            color: #10b981 !important;
+            border-right: 3px solid #10b981;
+        }
+
+        .card-stat {
+            background: rgba(15, 15, 20, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: var(--transition-fast);
+        }
+        
+        .card-stat:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px; height: 60px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .stat-icon.blue { background: rgba(14, 165, 233, 0.1); color: #0ea5e9; }
+        .stat-icon.purple { background: rgba(79, 70, 229, 0.1); color: #4f46e5; }
+        .stat-icon.orange { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+
+        .stat-info h4 { color: var(--text-tertiary); font-size: 0.9rem; font-weight: 500; }
+        .stat-info .number { font-size: 1.8rem; font-weight: 800; color: white; display: flex; align-items: center; gap: 0.5rem; }
+        .trend-up { font-size: 0.8rem; color: #10b981; background: rgba(16, 185, 129, 0.1); padding: 2px 6px; border-radius: 4px;}
+
+        /* Admin Tables */
+        .admin-table-container {
+            background: rgba(15, 15, 20, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+
+        .admin-table-container h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 1rem;
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+            color: white;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-badge.active { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .status-badge.pending { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .status-badge.banned { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            margin-right: 0.5rem;
+            transition: 0.2s;
+        }
+        .action-btn:hover { color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- Admin Header -->
+    <header class="app-header admin-header">
+        <div class="app-header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Joga <span style="color: var(--text-tertiary); font-weight: 400;">| ROOT ADMIN</span></span>
+            </div>
+        </div>
+        
+        <div class="app-header-right">
+            <div style="font-size: 0.85rem; color: #10b981; font-family: monospace;">
+                <i class="fas fa-circle" style="font-size: 8px;"></i> Système en ligne
+            </div>
+            <div style="margin-right: 1.5rem; color: white; font-weight: 600;">
+                <i class="fas fa-user-shield" style="margin-right: 5px;"></i> hlachhab230@gmail.com
+            </div>
+            <a href="index.html" class="btn-outline" style="border-color: #ef4444; color: #ef4444;">
+                <i class="fas fa-power-off"></i> Déconnexion
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- Sidebar -->
+        <aside class="app-sidebar admin-sidebar">
+            <div class="sport-filters" style="margin-top: 1rem;">
+                <button class="filter-sport admin-filter active" data-target="page-dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </button>
+                <button class="filter-sport admin-filter" data-target="page-comptes">
+                    <i class="fas fa-users"></i> Comptes (2,841)
+                </button>
+                <button class="filter-sport admin-filter" data-target="page-reservations">
+                    <i class="fas fa-calendar-check"></i> Réservations
+                </button>
+                <button class="filter-sport admin-filter" data-target="page-gestion">
+                    <i class="fas fa-map-marked-alt"></i> Gestion Terrains
+                </button>
+                <button class="filter-sport admin-filter" data-target="page-facturation">
+                    <i class="fas fa-wallet"></i> Facturation
+                </button>
+                <button class="filter-sport admin-filter" data-target="page-parametres">
+                    <i class="fas fa-cog"></i> Paramètres Système
+                </button>
+            </div>
+        </aside>
+
+        <!-- Dynamic Content -->
+        <section class="app-content">
+            <div class="content-header">
+                <h2 id="page-title" style="font-size: 1.8rem;">Aperçu Global du Réseau</h2>
+                <p id="page-subtitle" class="subtitle">Analyse en temps réel de Rabat & Salé</p>
+            </div>
+            
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="admin-page">
+                <!-- Stats Grid -->
+                <div class="terrains-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 2rem;">
+                <div class="card-stat">
+                    <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h4>Utilisateurs Actifs</h4>
+                        <div class="number">2,841 <span class="trend-up">+12%</span></div>
+                    </div>
+                </div>
+                <div class="card-stat">
+                    <div class="stat-icon green"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h4>Réservations (Auj.)</h4>
+                        <div class="number">142 <span class="trend-up">+5%</span></div>
+                    </div>
+                </div>
+                <div class="card-stat">
+                    <div class="stat-icon purple"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="stat-info">
+                        <h4>Terrains Référencés</h4>
+                        <div class="number">28</div>
+                    </div>
+                </div>
+                <div class="card-stat">
+                    <div class="stat-icon orange"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div class="stat-info">
+                        <h4>Revenus (Auj.)</h4>
+                        <div class="number">12.4k <span style="font-size: 0.8rem; color:var(--text-tertiary);">MAD</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Réservations Page -->
+            <div id="page-reservations" class="admin-page" style="display: none;">
+                <div class="admin-table-container" style="margin-top: 0;">
+                    <h3>Dernières Réservations <button class="btn-outline" style="width:auto; padding: 0.3rem 0.8rem; font-size: 0.8rem;"><i class="fas fa-download"></i> Exporter</button></h3>
+                    <table>
+                    <thead>
+                        <tr>
+                            <th>ID.</th>
+                            <th>Terrain</th>
+                            <th>Utilisateur</th>
+                            <th>Date & Heure</th>
+                            <th>Tarif</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#RES-99B</td>
+                            <td style="color: white; font-weight: 500;">Complexe Hay El Fath</td>
+                            <td>youssef.alaoui@gmail.com</td>
+                            <td>Aujourd'hui, 18:00</td>
+                            <td>Gratuit</td>
+                            <td><span class="status-badge active">Confirmé</span></td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#RES-99C</td>
+                            <td style="color: white; font-weight: 500;">Sahara Padel Club</td>
+                            <td>sarah.bennis@joga.ma</td>
+                            <td>Aujourd'hui, 19:30</td>
+                            <td>300 DHS</td>
+                            <td><span class="status-badge active">Payé</span></td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#RES-99D</td>
+                            <td style="color: white; font-weight: 500;">Océan Street Courts</td>
+                            <td>amine_hoop@live.fr</td>
+                            <td>Demain, 10:00</td>
+                            <td>Gratuit</td>
+                            <td><span class="status-badge pending">En attente</span></td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+
+            <!-- Comptes Page -->
+            <div id="page-comptes" class="admin-page" style="display: none;">
+                <div class="admin-table-container" style="margin-top: 0;">
+                    <h3>Gestion des Comptes Utilisateurs (hlachhab230) <button class="btn-outline" style="width:auto; padding: 0.3rem 0.8rem; font-size: 0.8rem; color: var(--primary); border-color: var(--primary);"><i class="fas fa-plus"></i> Nouveau Compte</button></h3>
+                    <table>
+                    <thead>
+                        <tr>
+                            <th>Avatar</th>
+                            <th>Email / Contact</th>
+                            <th>Région</th>
+                            <th>Rôle</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div style="width:35px; height:35px; border-radius:50%; background:var(--primary); display:grid; place-items:center; color:white; font-weight:bold;">Y</div></td>
+                            <td>youssef.alaoui@gmail.com<br><span style="font-size:0.8rem; color:var(--text-tertiary);">+212 612 345 678</span></td>
+                            <td>Rabat</td>
+                            <td>Joueur Standard</td>
+                            <td><span class="status-badge active">Actif</span></td>
+                            <td>
+                                <button class="action-btn" title="Gérer ce compte"><i class="fas fa-cog"></i></button>
+                                <button class="action-btn" title="Bannir" style="color: #ef4444;"><i class="fas fa-ban"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><div style="width:35px; height:35px; border-radius:50%; background:var(--secondary); display:grid; place-items:center; color:white; font-weight:bold;">S</div></td>
+                            <td>sarah.bennis@joga.ma<br><span style="font-size:0.8rem; color:var(--text-tertiary);">+212 698 765 432</span></td>
+                            <td>Salé</td>
+                            <td>Joueur Premium</td>
+                            <td><span class="status-badge active">Actif</span></td>
+                            <td>
+                                <button class="action-btn" title="Gérer ce compte"><i class="fas fa-cog"></i></button>
+                                <button class="action-btn" title="Bannir" style="color: #ef4444;"><i class="fas fa-ban"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><div style="width:35px; height:35px; border-radius:50%; background:#ef4444; display:grid; place-items:center; color:white; font-weight:bold;">X</div></td>
+                            <td>spambot@fake.com<br><span style="font-size:0.8rem; color:var(--text-tertiary);">N/A</span></td>
+                            <td>Inconnu</td>
+                            <td>Joueur Standard</td>
+                            <td><span class="status-badge banned">Banni</span></td>
+                            <td>
+                                <button class="action-btn" title="Restaurer" style="color: #10b981;"><i class="fas fa-undo"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Other Pages placeholders -->
+            <div id="page-gestion" class="admin-page" style="display: none;">
+                <div style="padding: 4rem; text-align: center; color: var(--text-tertiary);">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <h2 style="color: white; margin-bottom: 1rem;">Module de Gestion des Terrains</h2>
+                    <p>Interface de création et d'édition en cours de synchronisation...</p>
+                </div>
+            </div>
+
+            <div id="page-facturation" class="admin-page" style="display: none;">
+                <div style="padding: 4rem; text-align: center; color: var(--text-tertiary);">
+                    <i class="fas fa-wallet" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <h2 style="color: white; margin-bottom: 1rem;">Facturation et Revenus</h2>
+                    <p>Traitement des données de la passerelle de paiement...</p>
+                </div>
+            </div>
+
+            <div id="page-parametres" class="admin-page" style="display: none;">
+                <div style="padding: 4rem; text-align: center; color: var(--text-tertiary);">
+                    <i class="fas fa-cog" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <h2 style="color: white; margin-bottom: 1rem;">Paramètres Système Joga</h2>
+                    <p>Réglages administrateur global en cours d'initialisation...</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // Admin interactions simulation
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const titleEl = document.getElementById('page-title');
+            const subtitleEl = document.getElementById('page-subtitle');
+            
+            const pageTitles = {
+                'page-dashboard': { t: 'Aperçu Global du Réseau', s: 'Analyse en temps réel de Rabat & Salé' },
+                'page-comptes': { t: 'Base de Données Utilisateurs', s: 'Supervision des joueurs et administrateurs' },
+                'page-reservations': { t: 'Flux de Réservations', s: 'Toutes les locations de terrains effectuées' },
+                'page-gestion': { t: 'Infrastructures Sportives', s: 'Ajouter ou supprimer des complexes' },
+                'page-facturation': { t: 'Finances et Cashflow', s: 'Détails des flux de paiement' },
+                'page-parametres': { t: 'Configuration Serveur', s: 'Configuration du moteur Joga' }
+            };
+
+            // Buttons aside (Sidebar routing)
+            const sidebarBtns = document.querySelectorAll('.admin-filter');
+            const pages = document.querySelectorAll('.admin-page');
+
+            sidebarBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Update active button
+                    sidebarBtns.forEach(b => b.classList.remove('active'));
+                    const clickedBtn = e.currentTarget;
+                    clickedBtn.classList.add('active');
+                    
+                    // Route Pages
+                    const targetPageId = clickedBtn.getAttribute('data-target');
+                    pages.forEach(p => {
+                        p.style.display = 'none';
+                    });
+                    
+                    const activePage = document.getElementById(targetPageId);
+                    if (activePage) activePage.style.display = 'block';
+                    
+                    // Update Header
+                    if (pageTitles[targetPageId]) {
+                        titleEl.textContent = pageTitles[targetPageId].t;
+                        subtitleEl.textContent = pageTitles[targetPageId].s;
+                    }
+                });
+            });
+
+            // Action buttons in tables
+            const actionBtns = document.querySelectorAll('.action-btn');
+            actionBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const iconClass = e.currentTarget.querySelector('i').className;
+                    if (iconClass.includes('fa-eye')) {
+                        alert("Ouverture du panneau de détails de la réservation...");
+                    } else if (iconClass.includes('fa-edit')) {
+                        alert("Mode d'édition activé pour cette entrée.");
+                    } else if (iconClass.includes('fa-cog')) {
+                        alert("Ouverture des paramètres utilisateur avancés.");
+                    } else if (iconClass.includes('fa-ban')) {
+                        const confirmBan = confirm("ATTENTION : Êtes-vous sûr de vouloir bannir cet utilisateur de la plateforme de manière permanente ?");
+                        if (confirmBan) alert("Utilisateur banni avec succès.");
+                    } else if (iconClass.includes('fa-undo')) {
+                        alert("Le compte de cet utilisateur a été restauré.");
+                    }
+                });
+            });
+
+            // Export button
+            const exportBtn = document.querySelector('button .fa-download').parentElement;
+            if (exportBtn) {
+                exportBtn.addEventListener('click', () => {
+                    alert("Téléchargement du rapport CSV en cours...");
+                });
+            }
+
+            // === VRAIS CHIFFRES ET CALCULS DYNAMIQUES ===
+            // Calcul automatique basé sur les données réelles du tableau (simulant un retour de Base de données)
+            const countDashboardStats = () => {
+                const usersRows = document.querySelectorAll('#page-comptes tbody tr');
+                const resRows = document.querySelectorAll('#page-reservations tbody tr');
+
+                // 1. Calcul des utilisateurs actifs réels
+                let totalUsers = usersRows.length;
+                let activeUsers = 0;
+                usersRows.forEach(row => {
+                    if(row.innerHTML.includes('Actif')) activeUsers++;
+                });
+
+                // 2. Calcul des réservations réelles
+                let totalRes = resRows.length;
+
+                // 3. Calcul du revenu réel basé sur les tarifs
+                let totalRevenue = 0;
+                resRows.forEach(row => {
+                    const tarifText = row.children[4].textContent; 
+                    if(tarifText.includes('DHS') || tarifText.includes('MAD')) {
+                        const amount = parseInt(tarifText.replace(/[^0-9]/g, ''));
+                        if(!isNaN(amount)) totalRevenue += amount;
+                    }
+                });
+
+                // Mettre à jour le DOM HTML avec les "vrais numéros"
+                const statCards = document.querySelectorAll('.card-stat .number');
+                if (statCards.length >= 4) {
+                    statCards[0].innerHTML = `${totalUsers} <span class="trend-up">+12%</span>`; // Users
+                    statCards[1].innerHTML = `${totalRes} <span class="trend-up">+5%</span>`; // Reservations
+                    // Terrain stays 28 (or could be dynamic if we imported script.js)
+                    statCards[3].innerHTML = `${totalRevenue} <span style="font-size: 0.8rem; color:var(--text-tertiary);">MAD</span>`; // Revenue
+                }
+            };
+            
+            // Lancer le calcul réel
+            countDashboardStats();
+            
+        });
+    </script>
+</body>
+</html>

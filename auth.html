@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S'identifier | Plateforme Joga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #030305;
+            font-family: 'Outfit', sans-serif;
+            perspective: 1000px;
+        }
+
+        /* --- Animated Digital Grid Background --- */
+        .digital-grid {
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(79, 70, 229, 0.25) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79, 70, 229, 0.25) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(65deg) translateY(0);
+            animation: gridMove 4s linear infinite;
+            z-index: 1;
+        }
+
+        .digital-grid::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, transparent 10%, #030305 70%);
+        }
+
+        @keyframes gridMove {
+            0% { transform: rotateX(65deg) translateY(0); }
+            100% { transform: rotateX(65deg) translateY(60px); }
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: var(--secondary);
+            top: -20%; right: -10%;
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: 0;
+            animation: pulseGlow 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1) translate(0,0); opacity: 0.15; }
+            100% { transform: scale(1.2) translate(-50px, 50px); opacity: 0.25; }
+        }
+
+        /* --- Auth Container --- */
+        .auth-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            padding: 2rem;
+            animation: formEntry 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes formEntry {
+            from { opacity: 0; transform: translateY(50px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .auth-card {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            padding: 3.5rem 2.5rem;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.9), 0 0 50px rgba(79, 70, 229, 0.15);
+            text-align: center;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            border-radius: 28px 28px 0 0;
+            opacity: 0.5;
+        }
+
+        .auth-logo {
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-logo i { color: var(--primary); filter: drop-shadow(0 0 10px var(--primary)); }
+
+        .auth-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+        
+        .auth-subtitle {
+            color: var(--text-tertiary);
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.05);
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 1.2rem;
+            font-weight: 700;
+            font-family: inherit;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 1.05rem;
+            margin-top: 1rem;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.6);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2.5rem;
+            color: var(--text-tertiary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .back-link:hover { color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="digital-grid"></div>
+    <div class="glow-orb"></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <a href="index.html" class="auth-logo">
+                <i class="fas fa-futbol"></i> Joga
+            </a>
+            
+            <h2 class="auth-title">Accès Plateforme</h2>
+            <p class="auth-subtitle">Connectez-vous pour continuer</p>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Adresse E-mail</label>
+                    <input type="email" id="email" placeholder="collaborateur@joga.ma" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-submit">Entrer dans l'Écosystème</button>
+            </form>
+
+            <div style="margin: 1.5rem 0; color: var(--text-tertiary); font-size: 0.9rem; position: relative;">
+                <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); position: absolute; width: 100%; top: 50%; z-index: 1;">
+                <span style="background: rgba(10, 10, 15, 0.85); position: relative; z-index: 2; padding: 0 10px;">OU</span>
+            </div>
+
+            <button id="google-login-btn" class="btn-submit" style="background: white; color: #333; margin-top: 0; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" style="width: 20px;">
+                Continuer avec Google
+            </button>
+
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Retour à la présentation</a>
+        </div>
+    </div>
+
+    <!-- REAL FIREBASE SDK (Compat Version) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+
+    <script>
+        // CONFIGURATION FIREBASE (Remplacer par les vraies clés Google Cloud) 
+        const firebaseConfig = {
+            apiKey: "REMPLACEZ_PAR_VOTRE_CLÉ",
+            authDomain: "joga-maroc.firebaseapp.com",
+            projectId: "joga-maroc",
+            storageBucket: "joga-maroc.appspot.com",
+            messagingSenderId: "0000000000",
+            appId: "1:000000:web:111111"
+        };
+        
+        // Initialiser Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        const auth = firebase.auth();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        // LOGIC GOOGLE AUTHENTICATION (RÉEL)
+        document.getElementById('google-login-btn').addEventListener('click', () => {
+            auth.signInWithPopup(provider)
+            .then((result) => {
+                const user = result.user;
+                if(user.email === 'hlachhab230@gmail.com') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'app.html';
+                }
+            }).catch((error) => {
+                if (error.code === 'auth/invalid-api-key') {
+                     alert("Architecture Google implémentée ! Il ne reste plus qu'à coller votre 'apiKey' Firebase dans le code pour que la fenêtre Google apparaisse en vrai.");
+                } else {
+                     console.error(error);
+                     alert("Erreur de connexion : " + error.message);
+                }
+            });
+        });
+
+        // Email form stand-in
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('email').value.trim();
+            const passwordInput = document.getElementById('password').value;
+
+            // Authentication standard administrative
+            if (emailInput === 'hlachhab230@gmail.com' && passwordInput === 'JogaAdmin2024') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'app.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joga | Plateforme Sportive Rabat & Salé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="app-header-left">
+            <div class="logo">
+                <i class="fas fa-futbol" style="color: var(--primary);"></i>
+                <span>Joga</span>
+            </div>
+            <div class="city-tabs">
+                <button class="filter-city active" data-city="All">Global</button>
+                <button class="filter-city" data-city="Rabat">Rabat</button>
+                <button class="filter-city" data-city="Salé">Salé</button>
+            </div>
+        </div>
+        
+        <div class="app-header-right">
+            <a href="index.html" class="btn-outline" style="border: none; margin-right: 1rem; color: var(--text-tertiary);">
+                <i class="fas fa-arrow-left"></i> Accueil
+            </a>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="app-search" placeholder="Rechercher un complexe...">
+            </div>
+            <div class="user-profile">
+                <a href="auth.html" class="btn-login"><i class="fas fa-user-circle"></i> Espace Pro</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- Sidebar Filters -->
+        <aside class="app-sidebar">
+            <h3 class="sidebar-title">Disciplines</h3>
+            <div class="sport-filters">
+                <button class="filter-sport active" data-sport="All">
+                    <i class="fas fa-globe"></i> Tout afficher
+                </button>
+                <button class="filter-sport" data-sport="Football">
+                    <i class="fas fa-futbol"></i> Football
+                </button>
+                <button class="filter-sport" data-sport="Basketball">
+                    <i class="fas fa-basketball-ball"></i> Basketball
+                </button>
+                <button class="filter-sport" data-sport="Padel">
+                    <i class="fas fa-table-tennis"></i> Padel
+                </button>
+                <button class="filter-sport" data-sport="Multisport">
+                    <i class="fas fa-running"></i> Multisport
+                </button>
+            </div>
+
+            <div class="sidebar-promo">
+                <h4><i class="fas fa-bolt"></i> Devenir Partenaire</h4>
+                <p>Ajoutez votre terrain à la plus grande base de données du Maroc.</p>
+                <button class="btn-outline">Nous contacter</button>
+            </div>
+        </aside>
+
+        <!-- Grid Content -->
+        <section class="app-content">
+            <div class="content-header">
+                <h2>Infrastructures Disponibles</h2>
+                <p class="subtitle">Sélectionnez et réservez les meilleurs terrains de la région.</p>
+            </div>
+
+            <!-- Dynamic Terrains Grid -->
+            <div class="terrains-grid" id="terrains-grid">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Assistant UI -->
+    <div class="ai-chat-btn" id="ai-toggle">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="ai-chat-window" id="ai-chat-window">
+        <div class="ai-header">
+            <h3><i class="fas fa-robot"></i> Assistant Joga</h3>
+            <i class="fas fa-times ai-close" id="ai-close"></i>
+        </div>
+        <div class="ai-body" id="ai-body">
+            <div class="ai-msg bot">Bonjour ! Je suis l'IA de Joga. Demandez-moi d'afficher Salé, Rabat, ou de traduire la plateforme (Français, Arabe, Anglais) !</div>
+        </div>
+        <div class="ai-input">
+            <input type="text" id="ai-msg-input" placeholder="Tapez votre requête...">
+            <button id="ai-send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

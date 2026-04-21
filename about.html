@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprendre Joga - Projet Oufeska</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { padding-top: 5rem; }
+        .about-header { text-align: center; margin-bottom: 4rem; }
+        .about-header h1 { font-size: 4rem; color: white; margin-bottom: 1rem; }
+        .about-text { max-width: 800px; margin: 0 auto; color: var(--text-dim); font-size: 1.1rem; line-height: 1.8; text-align: left; }
+        .about-text p { margin-bottom: 2rem; }
+        .concept-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 4rem; }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-cta" style="position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.1); backdrop-filter: blur(5px);"><i class="fas fa-arrow-left"></i> Retour</a>
+
+    <section class="section container">
+        <div class="about-header">
+            <h1 data-i18n="about_title">C'EST QUOI JOGA ?</h1>
+            <div style="width: 100px; height: 5px; background: linear-gradient(90deg, var(--primary), var(--secondary)); margin: 0 auto; border-radius: 10px;"></div>
+        </div>
+
+        <div class="about-text">
+            <p>Joga est bien plus qu'une simple application de réservation de terrains sportifs. C'est une révolution numérique pensée pour le citoyen marocain. Notre mission est de démocratiser l'accès au sport pour tous, indépendamment du statut social, de la localisation géographique ou du budget.</p>
+            
+            <p>Dans de nombreuses régions, trouver un terrain de football, de basket ou de padel relève du parcours du combattant. L'information est fragmentée, les prix sont parfois inaccessibles et la réservation est archaïque. <strong>Nous changeons cela.</strong></p>
+
+            <div class="concept-grid">
+                <div class="card" style="padding: 2rem;">
+                    <i class="fas fa-search-location" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3 style="color: white; margin-bottom: 1rem;">Transparence</h3>
+                    <p style="font-size: 0.9rem;">Nous cartographions tous les terrains : des grands complexes privés flambant neufs aux terrains de rue (street basket, foot de quartier) complètement gratuits.</p>
+                </div>
+                <div class="card" style="padding: 2rem;">
+                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h3 style="color: white; margin-bottom: 1rem;">Inclusion</h3>
+                    <p style="font-size: 0.9rem;">Joga milite pour un accès au sport ouvert à tous. Nous référençons et mettons en avant les infrastructures adaptées aux personnes à mobilité réduite.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 3rem; text-align: center;">Rejoignez le mouvement. Que vous soyez un joueur pro, un amateur ou un gestionnaire de complexe, Joga est votre nouveau terrain de jeu digital.</p>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="auth.html" class="btn-cta" style="font-size: 1.2rem; padding: 1rem 3rem;"><i class="fas fa-rocket"></i> Créer Mon Profil</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat AI (reusing existing code logic if attached) -->
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
